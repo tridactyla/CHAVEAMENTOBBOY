@@ -1005,7 +1005,8 @@ display: block;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  overflow: hidden;
+  overflow: clip;
+  overflow-clip-margin: 0px;
   pointer-events: auto;
 }
 
@@ -1212,16 +1213,16 @@ display: block;
   min-height: 0;
   display: grid;
   grid-template-columns: minmax(0, 1fr) clamp(100px, 16vw, 200px) minmax(0, 1fr);
-  align-items: flex-end;
+  align-items: center;
   padding: 0 clamp(8px, 2vw, 24px) clamp(8px, 1.4vh, 18px);
-  overflow: hidden;
+  overflow: visible;
 }
 
 .lado-lutador-duelo {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   position: relative;
   height: 100%;
   max-height: 100%;
@@ -1244,31 +1245,45 @@ display: block;
 .aura-azul { background: radial-gradient(circle, var(--azul-neon) 0%, transparent 70%); }
 
 .moldura-foto-duelo {
-  width: 100%;
-  max-width: 420px;
-  flex: 1 1 0;
-  min-height: 70px;
-  max-height: 100%;
+  width: clamp(160px, 22vw, 320px);
+  height: clamp(160px, 22vw, 320px);
+  flex: 0 0 auto;
   position: relative;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
   margin-bottom: 4px;
   z-index: 10;
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  transform: translateZ(0);
+}
+
+.canto-vermelho .moldura-foto-duelo {
+  border: 4px solid var(--vermelho-neon);
+  box-shadow: 0 0 32px rgba(255, 46, 68, 0.7), 0 0 64px rgba(255, 46, 68, 0.3);
+}
+
+.canto-azul .moldura-foto-duelo {
+  border: 4px solid var(--azul-ciano);
+  box-shadow: 0 0 32px rgba(0, 212, 255, 0.7), 0 0 64px rgba(0, 212, 255, 0.3);
 }
 
 .foto-heroi-duelo {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
 }
 
 .canto-vermelho .foto-heroi-duelo {
-  filter: drop-shadow(0 0 28px var(--vermelho-brilho));
+  filter: none;
 }
 
 .canto-azul .foto-heroi-duelo {
-  filter: drop-shadow(0 0 28px var(--azul-brilho));
+  filter: none;
 }
 
 .botao-mudar-foto-duelo {
@@ -1810,11 +1825,14 @@ display: block;
   z-index: 30;
 }
 
+.palco-duelo.modo-fotos-perto .moldura-foto-duelo {
+  width: clamp(200px, 28vw, 400px);
+  height: clamp(200px, 28vw, 400px);
+}
+
 .palco-duelo.modo-fotos-perto .foto-heroi-duelo {
-  border: 3px solid rgba(255, 255, 255, 0.85);
-  border-radius: 14px;
-  background: rgba(0, 0, 0, 0.55);
-  box-shadow: 0 0 38px rgba(255, 255, 255, 0.35);
+  object-fit: cover;
+  object-position: center top;
 }
 
 .palco-duelo.modo-fotos-perto .painel-status-lutador {
